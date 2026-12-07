@@ -1,6 +1,6 @@
 ---
 title: "CS 422 Assignment 5: Collective Communication"
-author: "Kush, Joseph, Issac"
+author: "Kushagr Khanna, Joseph Getachew, Isaac Hallman"
 geometry: margin=1in
 ---
 

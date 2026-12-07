@@ -34,4 +34,4 @@ For the size plots we used 8 ranks and went from 1 KB to 64 MB. For the rank plo
 
 # Rerunning
 
-Install the dependencies in `requirements.txt` with `pip install -r requirements.txt`, then run `python bench.py && python plot.py` from the repository folder. This writes `results.csv` and the plots in `plots/`.
+Install the dependencies in `requirements.txt` then run `python bench.py && python plot.py`

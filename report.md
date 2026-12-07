@@ -8,8 +8,6 @@ geometry: margin=1in
 
 # Code
 
-We used PyTorch's gloo backend with `isend`, `irecv` and `wait`.
-
 | Algorithm | Code |
 |---|---|
 | AllGather: Ring | [collectives.py L14-20](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L14-L20) |

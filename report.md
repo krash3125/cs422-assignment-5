@@ -1,6 +1,6 @@
 ---
-title: "CS 422 Assignment 5: Collective Communication"
-author: "Kushagr Khanna, Joseph Getachew, Isaac Hallman"
+title: 'CS 422 Assignment 5: Collective Communication'
+author: 'Kush Khanna, Joseph Getachew, Isaac Hallman'
 geometry: margin=1in
 ---
 
@@ -8,13 +8,13 @@ geometry: margin=1in
 
 # Code
 
-| Algorithm | Code |
-|---|---|
-| AllGather: Ring | [collectives.py L14-20](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L14-L20) |
+| Algorithm                     | Code                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| AllGather: Ring               | [collectives.py L14-20](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L14-L20) |
 | AllGather: Recursive doubling | [collectives.py L23-33](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L23-L33) |
-| AllGather: Swing | [collectives.py L36-52](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L36-L52) |
-| Broadcast: Binary tree | [collectives.py L57-63](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L57-L63) |
-| Broadcast: Binomial tree | [collectives.py L66-83](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L66-L83) |
+| AllGather: Swing              | [collectives.py L36-52](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L36-L52) |
+| Broadcast: Binary tree        | [collectives.py L57-63](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L57-L63) |
+| Broadcast: Binomial tree      | [collectives.py L66-83](https://github.com/krash3125/cs422-assignment-5/blob/main/collectives.py#L66-L83) |
 
 # How we tested
 
@@ -31,3 +31,7 @@ For the size plots we used 8 ranks and went from 1 KB to 64 MB. For the rank plo
 **AllGather.** For small messages, Ring is the slowest (about 3.7 ms vs 1.6 ms) because it needs 7 steps with 8 ranks while the other two only need 3. Once messages get big (16 MB and up), Ring becomes the fastest, since every rank sends a small piece at the same time instead of sending half the buffer in the last step. Swing was a little slower than recursive doubling. Its advantage is shorter paths on a real network, which doesn't matter when everything is on one machine. It also has to copy scattered blocks together before sending. As we added ranks, Ring slowed down the most because its number of steps grows with the number of ranks.
 
 **Broadcast.** The binary and binomial trees performed almost the same. With 8 ranks both take 3 rounds, and for large messages most of the time goes to the root sending the whole buffer to its children.
+
+# Rerunning
+
+Install the dependencies with `pip install torch matplotlib`, then run `python bench.py && python plot.py` from the repository folder. This writes `results.csv` and the plots in `plots/`.
